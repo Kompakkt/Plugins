@@ -15,7 +15,7 @@
         "@angular/platform-browser": "22.2.3",
         "@angular/platform-browser-dynamic": "22.2.3",
         "@angular/router": "22.2.3",
-        "@kompakkt/common": "git+https://github.com/Kompakkt/Common.git#85b0550f488da75de3333234d67f6662f3c13a96",
+        "@kompakkt/common": "git+https://github.com/Kompakkt/Common.git#780d60f7f02b574a61acc81cd203d887e02716b0",
         "@kompakkt/komponents": "git+https://github.com/Kompakkt/Komponents.git#a8299aa77713b01270aa43d2a69a3a6ba26959e7",
         "bson": "^7.2.0",
         "bson-objectid": "^2.0.4",
@@ -182,8 +182,6 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fluent/bundle": ["@fluent/bundle@0.19.1", "", {}, "sha512-SWJLZrPamDPsJlFFOW1nkgN0j0rbPbmSdmK0XAoXlyqKieLtMVl4vzng3aR5pwKoUx0scug8+YY2oct3fdfy9A=="],
-
     "@harperfast/extended-iterable": ["@harperfast/extended-iterable@1.0.3", "", {}, "sha512-sSAYhQca3rDWtQUHSAPeO7axFIUJOI6hn1gjRC5APVE1a90tuyT8f5WIgRsFhhWA7htNkju2veB9eWL6YHi/Lw=="],
 
     "@inquirer/ansi": ["@inquirer/ansi@2.0.10", "", {}, "sha512-dwrc+1aqVZpHNkNDswXGtn1typ+Pxpo5FHZRyBw1le7onEJUkPUkYOY1FIFC1LvFMYUqqLuWBwElhAmencL7MQ=="],
@@ -230,7 +228,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.25", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ=="],
 
-    "@kompakkt/common": ["@kompakkt/common@github:Kompakkt/Common#85b0550", { "dependencies": { "elysia": "^1.4.28" }, "hasInstallScript": true }, "Kompakkt-Common-85b0550", "sha512-q/64YlgQYnT/ag8Xx/IheOSQp5Z69cuHIAIe3anLtALcDVlMITBQaUPWEx87Vhy9STPvwvX136paKipM7G+OUg=="],
+    "@kompakkt/common": ["@kompakkt/common@github:Kompakkt/Common#780d60f", { "dependencies": { "elysia": "^1.4.28" }, "hasInstallScript": true }, "Kompakkt-Common-780d60f", "sha512-ivepXbsag6DygxsuwCZF1H4anKC/r2JW1n3bu/Jh59FWqP58pmJNvTENB6islqpFp61G7H2pLdc1qT1cmh6QoQ=="],
 
     "@kompakkt/komponents": ["@kompakkt/komponents@github:Kompakkt/Komponents#a8299aa", { "dependencies": { "@angular/common": "22.2.3", "@angular/compiler": "22.2.3", "@angular/core": "22.2.3", "@angular/platform-browser": "22.2.3", "rxjs": "7.8.2", "tslib": "^2.8.1", "zone.js": "0.16.1" } }, "Kompakkt-Komponents-a8299aa", "sha512-Qa2OVD+Hhy1a+SBXXSnwHaGLGVHItwGXCLz25jtP9Kvn5v21xxmgwV0qvoPREwj59kQT2nMfMGnd2LhSG/NlOw=="],
 

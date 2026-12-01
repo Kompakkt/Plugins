@@ -32,7 +32,7 @@
     "@angular/platform-browser": "22.2.3",
     "@angular/platform-browser-dynamic": "22.2.3",
     "@angular/router": "22.2.3",
-    "@kompakkt/common": "git+https://github.com/Kompakkt/Common.git#85b0550f488da75de3333234d67f6662f3c13a96",
+    "@kompakkt/common": "git+https://github.com/Kompakkt/Common.git#780d60f7f02b574a61acc81cd203d887e02716b0",
     "@kompakkt/komponents": "git+https://github.com/Kompakkt/Komponents.git#a8299aa77713b01270aa43d2a69a3a6ba26959e7",
     "bson": "^7.2.0",
     "bson-objectid": "^2.0.4",
