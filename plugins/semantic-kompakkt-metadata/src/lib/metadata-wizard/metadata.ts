@@ -5,7 +5,6 @@ import type {
   IWikibaseItem,
   WikibaseExtendedBaseEntity,
   WikibaseExtendedDigitalEntity,
-  WikibaseExtendedPhysicalEntity,
 } from '../../common/wikibase.common';
 import ObjectId from 'bson-objectid';
 
@@ -88,11 +87,9 @@ export const mergeExistingEntityWikibaseExtension = (
   return clone;
 };
 
-export const transformOldWikibaseEntityToExtension = <
-  T extends WikibaseExtendedDigitalEntity | WikibaseExtendedPhysicalEntity,
->(
-  entity: T,
-): T => {
+export const transformOldWikibaseEntityToExtension = (
+  entity: WikibaseExtendedDigitalEntity,
+): WikibaseExtendedDigitalEntity => {
   const extensionData = createWikibaseExtension();
   if (entity.extensions?.wikibase) {
     return entity;
@@ -159,7 +156,6 @@ export const emptyDigitalEntity = (): WikibaseExtendedDigitalEntity =>
     files: [],
     statement: '',
     objecttype: '',
-    phyObjs: [],
   }) satisfies WikibaseExtendedDigitalEntity;
 export const isDigitalEntityValid = (entity: WikibaseExtendedDigitalEntity): boolean => {
   if (!isBaseEntityValid(entity)) return false;

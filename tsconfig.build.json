@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@kompakkt/extender": ["./dist/kompakkt/extender"]
+      "@kompakkt/plugins/extender": ["./dist/kompakkt/extender"]
     }
   }
 }

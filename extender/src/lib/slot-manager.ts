@@ -19,7 +19,7 @@ type SlotRegistration = {
   replaySubject: ReplaySubject<ExtenderSlotEvent>;
 };
 
-export const ExtenderSlotManager = new (class ExtenderSlotManager {
+class ExtenderSlotManagerImpl {
   #slots = new Map<string, SlotRegistration>();
 
   events$ = new ReplaySubject<ExtenderSlotEvent>(100);
@@ -118,4 +118,6 @@ export const ExtenderSlotManager = new (class ExtenderSlotManager {
     registration.replaySubject.complete();
     this.#slots.delete(slotName);
   }
-})();
+}
+
+export const ExtenderSlotManager: ExtenderSlotManagerImpl = new ExtenderSlotManagerImpl();
