@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,6 +7,8 @@ import {
   createExtenderPlugin,
   createExtenderComponent,
   EXTENDER_BACKEND_SERVICE,
+  openSsoLoginPopup,
+  type SsoPopupMessage,
 } from '@kompakkt/plugins/extender';
 import { TranslatePipe } from './translate.pipe';
 import { from } from 'rxjs';
@@ -19,7 +21,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
       mat-stroked-button
       type="button"
       (click)="loginWithOIDC()"
-      [class.disabled]="!isOidcAvailable()"
+      [class.disabled]="!isOidcAvailable() || waitingForResponse()"
       [matTooltip]="isOidcAvailable() ? '' : ('OIDC login is currently not available' | translate)"
     >
       <div class="label">
@@ -50,6 +52,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 })
 class OIDCComponent extends createExtenderComponent() {
   waitingForResponse = signal(false);
+  #popupLogin?: ReturnType<typeof openSsoLoginPopup>;
   #backend = inject(EXTENDER_BACKEND_SERVICE);
   #isOidcAvailable$ = from(
     this.#backend
@@ -60,19 +63,36 @@ class OIDCComponent extends createExtenderComponent() {
   readonly isOidcAvailable = toSignal(this.#isOidcAvailable$);
 
   constructor() {
-    console.log('OIDCComponent constructor');
     super();
+    inject(DestroyRef).onDestroy(() => this.#popupLogin?.cancel());
   }
 
   public async loginWithOIDC() {
     const isAvailable = this.isOidcAvailable();
-    if (!isAvailable) return;
+    if (!isAvailable || this.waitingForResponse()) return;
+    this.waitingForResponse.set(true);
     try {
-      // Redirect to the backend OIDC login endpoint
-      window.location.href = `server/oidc/login`;
-    } catch (error) {
-      console.error('Failed to initiate OIDC login:', error);
+      const login = openSsoLoginPopup(`server/oidc/login?popup=1`);
+      this.#popupLogin = login;
+      const result = await login.promise;
+      if (result.message === 'popup-blocked') {
+        // Popup was blocked: fall back to a full-page navigation so login still works.
+        window.location.href = `server/oidc/login`;
+        return;
+      }
+      this.#emitSsoResult(result);
+    } finally {
+      this.waitingForResponse.set(false);
+      this.#popupLogin = undefined;
     }
+  }
+
+  #emitSsoResult(result: SsoPopupMessage) {
+    this.event.emit(
+      new CustomEvent(result.status === 'success' ? 'sso-login-success' : 'sso-login-failure', {
+        detail: result,
+      }),
+    );
   }
 }
 

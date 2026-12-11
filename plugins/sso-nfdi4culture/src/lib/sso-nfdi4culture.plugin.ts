@@ -1,10 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import {
   createExtenderPlugin,
   createExtenderComponent,
   EXTENDER_BACKEND_SERVICE,
+  openSsoLoginPopup,
+  type SsoPopupMessage,
 } from '@kompakkt/plugins/extender';
 import { TranslatePipe } from './translate.pipe';
 import { from } from 'rxjs';
@@ -38,7 +40,7 @@ class NFDI4CLogoComponent {}
       mat-stroked-button
       type="button"
       (click)="loginWithSAML()"
-      [class.disabled]="!isSamlAvailable()"
+      [class.disabled]="!isSamlAvailable() || waitingForResponse()"
       [matTooltip]="
         isSamlAvailable() ? '' : ('NFDI4Culture SAML login is currently not available' | translate)
       "
@@ -71,6 +73,7 @@ class NFDI4CLogoComponent {}
 })
 class SSONFDI4CultureComponent extends createExtenderComponent() {
   waitingForResponse = signal(false);
+  #popupLogin?: ReturnType<typeof openSsoLoginPopup>;
   #backend = inject(EXTENDER_BACKEND_SERVICE);
   #isSamlAvailable$ = from(
     this.#backend
@@ -82,25 +85,35 @@ class SSONFDI4CultureComponent extends createExtenderComponent() {
 
   constructor() {
     super();
+    inject(DestroyRef).onDestroy(() => this.#popupLogin?.cancel());
   }
 
-  // TODO: Implement communication about response status to host component
   public async loginWithSAML() {
     const isAvailable = this.isSamlAvailable();
-    if (!isAvailable) return;
+    if (!isAvailable || this.waitingForResponse()) return;
+    this.waitingForResponse.set(true);
     try {
-      // this.waitingForResponse = true;
-      // this.dialogRef.disableClose = true;
-
-      // Call backend to initiate SAML request
-      window.location.href = `server/sso-nfdi4culture/saml`;
-      // const response = await this.account.initiateLoginWithSAML();
-      // console.debug(response);
-    } catch (error) {
-      console.error('Failed to initiate SAML login:', error);
-      // this.waitingForResponse = false;
-      // this.dialogRef.disableClose = false;
+      const login = openSsoLoginPopup(`server/sso-nfdi4culture/saml?popup=1`);
+      this.#popupLogin = login;
+      const result = await login.promise;
+      if (result.message === 'popup-blocked') {
+        // Popup was blocked: fall back to a full-page navigation so login still works.
+        window.location.href = `server/sso-nfdi4culture/saml`;
+        return;
+      }
+      this.#emitSsoResult(result);
+    } finally {
+      this.waitingForResponse.set(false);
+      this.#popupLogin = undefined;
     }
+  }
+
+  #emitSsoResult(result: SsoPopupMessage) {
+    this.event.emit(
+      new CustomEvent(result.status === 'success' ? 'sso-login-success' : 'sso-login-failure', {
+        detail: result,
+      }),
+    );
   }
 }
 

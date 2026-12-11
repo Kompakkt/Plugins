@@ -15,3 +15,9 @@ export { ExtenderSlotManager, type ExtenderSlotEvent } from './lib/slot-manager'
 export { type ExtenderPlugin } from './lib/provider';
 export { ExtenderPluginManager } from './lib/plugin-manager';
 export { ExtenderTransformer } from './lib/transformer';
+export {
+  KOMPAKKT_SSO_MESSAGE_SOURCE,
+  openSsoLoginPopup,
+  isSsoPopupMessage,
+  type SsoPopupMessage,
+} from './lib/sso-popup-login';
