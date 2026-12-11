@@ -1,7 +1,8 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import {
+  computeAuthSlotState,
   createExtenderPlugin,
   createExtenderComponent,
   EXTENDER_BACKEND_SERVICE,
@@ -36,20 +37,29 @@ class NFDI4CLogoComponent {}
 @Component({
   selector: 'app-entity',
   template: `
-    <button
-      mat-stroked-button
-      type="button"
-      (click)="loginWithSAML()"
-      [class.disabled]="!isSamlAvailable() || waitingForResponse()"
-      [matTooltip]="
-        isSamlAvailable() ? '' : ('NFDI4Culture SAML login is currently not available' | translate)
-      "
-    >
-      <div class="label">
-        <nfdi4c-logo />
-        <span>Login with NFDI4C</span>
-      </div>
-    </button>
+    @if (authSlotState().visible) {
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="loginWithSAML()"
+        [class.disabled]="!isSamlAvailable() || waitingForResponse()"
+        [matTooltip]="
+          isSamlAvailable()
+            ? ''
+            : ('NFDI4Culture SAML login is currently not available' | translate)
+        "
+      >
+        <div class="label">
+          <nfdi4c-logo />
+          <span>{{
+            (authSlotState().mode === 'reauth'
+              ? 'Re-verify with NFDI4Culture'
+              : 'Login with NFDI4C'
+            ) | translate
+          }}</span>
+        </div>
+      </button>
+    }
   `,
   styles: `
     button {
@@ -72,6 +82,9 @@ class NFDI4CLogoComponent {}
   imports: [MatButtonModule, NFDI4CLogoComponent, TranslatePipe, MatTooltipModule],
 })
 class SSONFDI4CultureComponent extends createExtenderComponent() {
+  readonly authSlotState = computed(() =>
+    computeAuthSlotState(this.dataSignal(), 'sso-nfdi4culture'),
+  );
   waitingForResponse = signal(false);
   #popupLogin?: ReturnType<typeof openSsoLoginPopup>;
   #backend = inject(EXTENDER_BACKEND_SERVICE);

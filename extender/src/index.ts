@@ -21,3 +21,9 @@ export {
   isSsoPopupMessage,
   type SsoPopupMessage,
 } from './lib/sso-popup-login';
+export {
+  type AuthSlotMode,
+  type AuthSlotData,
+  type AuthSlotState,
+  computeAuthSlotState,
+} from './lib/auth-slot-data';

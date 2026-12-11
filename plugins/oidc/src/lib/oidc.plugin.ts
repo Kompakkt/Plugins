@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import {
+  computeAuthSlotState,
   createExtenderPlugin,
   createExtenderComponent,
   EXTENDER_BACKEND_SERVICE,
@@ -17,18 +18,25 @@ import { toSignal } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'app-entity',
   template: `
-    <button
-      mat-stroked-button
-      type="button"
-      (click)="loginWithOIDC()"
-      [class.disabled]="!isOidcAvailable() || waitingForResponse()"
-      [matTooltip]="isOidcAvailable() ? '' : ('OIDC login is currently not available' | translate)"
-    >
-      <div class="label">
-        <mat-icon>login</mat-icon>
-        <span>{{ 'Login with OIDC' | translate }}</span>
-      </div>
-    </button>
+    @if (authSlotState().visible) {
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="loginWithOIDC()"
+        [class.disabled]="!isOidcAvailable() || waitingForResponse()"
+        [matTooltip]="
+          isOidcAvailable() ? '' : ('OIDC login is currently not available' | translate)
+        "
+      >
+        <div class="label">
+          <mat-icon>login</mat-icon>
+          <span>{{
+            (authSlotState().mode === 'reauth' ? 'Re-verify with OIDC' : 'Login with OIDC')
+              | translate
+          }}</span>
+        </div>
+      </button>
+    }
   `,
   styles: `
     button {
@@ -51,6 +59,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
   imports: [CommonModule, MatButtonModule, TranslatePipe, MatTooltipModule, MatIconModule],
 })
 class OIDCComponent extends createExtenderComponent() {
+  readonly authSlotState = computed(() => computeAuthSlotState(this.dataSignal(), 'oidc'));
   waitingForResponse = signal(false);
   #popupLogin?: ReturnType<typeof openSsoLoginPopup>;
   #backend = inject(EXTENDER_BACKEND_SERVICE);
