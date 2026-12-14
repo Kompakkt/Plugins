@@ -1,15 +1,31 @@
 @for (agent of relatedAgents(); track agent) {
-  <k-wikibase-item-card class="existing-item" [item]="agent" context="Description author" />
+  <k-wikibase-item-card
+    class="existing-item"
+    [item]="agent"
+    [context]="'k_semantic-context-agent' | translate"
+  />
 }
 
 @for (license of relatedLicenses(); track license) {
-  <k-wikibase-item-card class="existing-item" [item]="license" context="Description license" />
+  <k-wikibase-item-card
+    class="existing-item"
+    [item]="license"
+    [context]="'k_semantic-context-license' | translate"
+  />
 }
 
 @for (media of relatedMedia(); track media) {
-  <k-wikibase-item-card class="existing-item" [item]="media" context="Related media" />
+  <k-wikibase-item-card
+    class="existing-item"
+    [item]="media"
+    [context]="'k_semantic-context-media' | translate"
+  />
 }
 
 @for (concept of relatedConcepts(); track concept) {
-  <k-wikibase-item-card class="existing-item" [item]="concept" context="Related semantic concept" />
+  <k-wikibase-item-card
+    class="existing-item"
+    [item]="concept"
+    [context]="'k_semantic-context-concept' | translate"
+  />
 }

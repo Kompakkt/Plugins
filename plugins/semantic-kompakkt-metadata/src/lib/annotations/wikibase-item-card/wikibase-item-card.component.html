@@ -9,7 +9,7 @@
 @if (trimmedDescription(); as description) {
   <p>{{ description }}</p>
 } @else {
-  <p><i>No description available.</i></p>
+  <p><i>{{ 'k_semantic-card-no-description' | translate }}</i></p>
 }
 
 @if (showButtons()) {

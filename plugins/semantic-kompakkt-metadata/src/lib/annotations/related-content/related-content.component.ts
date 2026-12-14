@@ -4,10 +4,11 @@ import { createExtenderComponent } from '@kompakkt/plugins/extender';
 import { isAnnotation } from '@kompakkt/common';
 import { IWikibaseItem, WikibaseExtendedAnnotation } from '../../../common/wikibase.common';
 import { WikibaseItemCardComponent } from '../wikibase-item-card/wikibase-item-card.component';
+import { TranslatePipe } from '../../translate.pipe';
 
 @Component({
   selector: 'lib-related-content',
-  imports: [MatIconModule, WikibaseItemCardComponent],
+  imports: [MatIconModule, WikibaseItemCardComponent, TranslatePipe],
   templateUrl: './related-content.component.html',
   styleUrl: './related-content.component.scss',
 })

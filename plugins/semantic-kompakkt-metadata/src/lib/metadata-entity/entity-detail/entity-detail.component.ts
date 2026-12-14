@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { createExtenderComponent } from '@kompakkt/plugins/extender';
+import { createExtenderComponent, EXTENDER_TRANSLATE_SERVICE } from '@kompakkt/plugins/extender';
 import { IEntityResolved, isDigitalEntity, isEntity } from '@kompakkt/common';
 import type {
   IMediaHierarchy,
@@ -9,6 +9,7 @@ import type {
   WikibaseExtendedDigitalEntity,
 } from '../../../common/wikibase.common';
 import { getLabel, GetLabelPipe } from '../../get-label.pipe';
+import { TranslatePipe } from '../../translate.pipe';
 import { transformOldWikibaseEntityToExtension } from '../../metadata-wizard/metadata';
 import { ContentProviderService } from '../../content-provider.service';
 import {
@@ -29,7 +30,13 @@ interface ILicence {
   selector: 'app-entity-detail',
   templateUrl: './entity-detail.component.html',
   styleUrls: ['../../theme.scss', './entity-detail.component.scss'],
-  imports: [MatDividerModule, MatIconModule, GetLabelPipe, GetWikibaseItemAddressPipe],
+  imports: [
+    MatDividerModule,
+    MatIconModule,
+    GetLabelPipe,
+    GetWikibaseItemAddressPipe,
+    TranslatePipe,
+  ],
 })
 export class EntityDetailComponent extends createExtenderComponent() {
   _dataChangedEffectRef = effect(() => {
@@ -65,62 +72,66 @@ export class EntityDetailComponent extends createExtenderComponent() {
 
   label = computed(() => {
     const wikibaseData = this.wikibaseData();
-    if (!wikibaseData?.label) return 'No label';
+    if (!wikibaseData?.label)
+      return this.#translate.getTranslation('k_semantic-no-label', undefined);
     return getLabel(wikibaseData as { label: IWikibaseLabel });
   });
   description = computed(() => {
     const wikibaseData = this.wikibaseData();
-    if (!wikibaseData?.description) return 'No description';
+    if (!wikibaseData?.description)
+      return this.#translate.getTranslation('k_semantic-no-description', undefined);
     return getLabel({ label: wikibaseData.description });
   });
+
+  #translate = inject(EXTENDER_TRANSLATE_SERVICE);
 
   Licenses: { [key: string]: ILicence } = {
     CC0: {
       title: 'CC0',
       src: 'assets/licence/CC0.png',
-      description: 'No Rights Reserved (CC0)',
+      description: 'k_semantic-licence-cc0',
       link: 'https://creativecommons.org/publicdomain/zero/1.0/',
     },
     BY: {
       title: 'BY',
       src: 'assets/licence/BY.png',
-      description: 'Attribution 4.0 International (CC BY 4.0)',
+      description: 'k_semantic-licence-by',
       link: 'https://creativecommons.org/licenses/by/4.0',
     },
     BYSA: {
       title: 'BY-SA',
       src: 'assets/licence/BY-SA.png',
-      description: 'Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)',
+      description: 'k_semantic-licence-by-sa',
       link: 'https://creativecommons.org/licenses/by-sa/4.0',
     },
     BYND: {
       title: 'BY-ND',
       src: 'assets/licence/BY-ND.png',
-      description: 'Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)',
+      description: 'k_semantic-licence-by-nd',
       link: 'https://creativecommons.org/licenses/by-nd/4.0',
     },
     BYNC: {
       title: 'BY-NC',
       src: 'assets/licence/BYNC.png',
-      description: 'Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)',
+      description: 'k_semantic-licence-by-nc',
       link: 'https://creativecommons.org/licenses/by-nc/4.0',
     },
     BYNCSA: {
       title: 'BY-NC-SA',
       src: 'assets/licence/BYNCSA.png',
-      description: 'Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)',
+      description: 'k_semantic-licence-by-nc-sa',
       link: 'https://creativecommons.org/licenses/by-nc-sa/4.0',
     },
     BYNCND: {
       title: 'BY-NC-ND',
       src: 'assets/licence/BYNCND.png',
-      description: 'Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)',
+      description: 'k_semantic-licence-by-nc-nd',
       link: 'https://creativecommons.org/licenses/by-nc-nd/4.0',
     },
     AR: {
       title: 'AR',
       src: 'assets/licence/AR.png',
-      description: 'All rights reserved',
+      description: 'k_semantic-licence-ar',
       link: 'https://en.wikipedia.org/wiki/All_rights_reserved',
     },
   } as const;

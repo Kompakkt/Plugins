@@ -10,6 +10,7 @@ import {
   type SsoPopupMessage,
 } from '@kompakkt/plugins/extender';
 import { TranslatePipe } from './translate.pipe';
+import enFtl from './i18n/en.ftl' with { loader: 'text' };
 import { from } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -46,15 +47,15 @@ class NFDI4CLogoComponent {}
         [matTooltip]="
           isSamlAvailable()
             ? ''
-            : ('NFDI4Culture SAML login is currently not available' | translate)
+            : ('k_nfdi4culture-unavailable' | translate)
         "
       >
         <div class="label">
           <nfdi4c-logo />
           <span>{{
             (authSlotState().mode === 'reauth'
-              ? 'Re-verify with NFDI4Culture'
-              : 'Login with NFDI4C'
+              ? 'k_nfdi4culture-reauth'
+              : 'k_nfdi4culture-login'
             ) | translate
           }}</span>
         </div>
@@ -135,6 +136,9 @@ export class SSONFDI4CulturePlugin extends createExtenderPlugin({
   description: 'Single Sign-On with NFDI4Culture',
   version: '0.0.1',
   tokenName: 'SSONFDI4CulturePlugin',
+  translations: {
+    en: enFtl,
+  },
   viewerComponents: {
     'auth-method': [SSONFDI4CultureComponent],
   },

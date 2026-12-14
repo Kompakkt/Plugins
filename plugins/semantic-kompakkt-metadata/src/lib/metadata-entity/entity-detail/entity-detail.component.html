@@ -16,7 +16,7 @@
       <mat-divider />
 
       @if (hasAgents()) {
-        <p class="title">Related agents</p>
+        <p class="title">{{ 'k_semantic-detail-related-agents' | translate }}</p>
 
         @for (agent of wikibaseData.agents; track agent) {
           <div class="block">
@@ -33,7 +33,7 @@
       }
 
       @if (usedLicense(); as licence) {
-        <p class="title">Licence</p>
+        <p class="title">{{ 'k_semantic-detail-licence' | translate }}</p>
 
         <div class="licence-block">
           <a
@@ -41,21 +41,21 @@
             target="_blank"
             referrerpolicy="no-referrer"
             rel="noreferrer"
-            [title]="licence.description"
+            [title]="licence.description | translate"
           >
-            <img [src]="licence.src" [alt]="licence.description" />
+            <img [src]="licence.src" [alt]="licence.description | translate" />
           </a>
 
-          <a target="_blank" [href]="licence.link">{{ licence.description }}</a>
+          <a target="_blank" [href]="licence.link">{{ licence.description | translate }}</a>
         </div>
       }
 
       @if (hasCreationData()) {
-        <p class="title">Creation</p>
+        <p class="title">{{ 'k_semantic-detail-creation' | translate }}</p>
 
         @for (technique of wikibaseData.techniques; track technique) {
           <div class="creation-item">
-            Technique:
+            {{ 'k_semantic-detail-technique' | translate }}
             <a
               target="_blank"
               [href]="technique | wikibaseItemAddress: wikibaseData : content.instanceInfo()"
@@ -66,7 +66,7 @@
 
         @for (tool of wikibaseData.software; track tool) {
           <div class="creation-item">
-            Software:
+            {{ 'k_semantic-detail-software' | translate }}
             <a
               target="_blank"
               [href]="tool | wikibaseItemAddress: wikibaseData : content.instanceInfo()"
@@ -76,16 +76,20 @@
         }
 
         @for (tool of wikibaseData.equipment; track tool) {
-          <div class="creation-item">Equipment: {{ tool | getLabel }}</div>
+          <div class="creation-item">
+            {{ 'k_semantic-detail-equipment' | translate }} {{ tool | getLabel }}
+          </div>
         }
 
         @if (creationDate(); as creationDate) {
-          <div class="creation-item">Date: {{ creationDate }}</div>
+          <div class="creation-item">
+            {{ 'k_semantic-detail-date' | translate }} {{ creationDate }}
+          </div>
         }
       }
 
       @if (hasExternalLinks()) {
-        <p class="title">External Links</p>
+        <p class="title">{{ 'k_semantic-detail-external-links' | translate }}</p>
 
         @for (link of wikibaseData.externalLinks; track link) {
           <div class="block">
@@ -95,7 +99,7 @@
       }
 
       @if (hasBibliograpicRefs()) {
-        <p class="title">Bibliography</p>
+        <p class="title">{{ 'k_semantic-detail-bibliography' | translate }}</p>
 
         @for (ref of wikibaseData.bibliographicRefs; track ref) {
           <div class="block">
@@ -109,7 +113,7 @@
       }
 
       @if (hasHierarchies()) {
-        <p class="title">Related object structure</p>
+        <p class="title">{{ 'k_semantic-detail-related-structure' | translate }}</p>
 
         @for (hierarchy of wikibaseData.hierarchies; track hierarchy) {
           <div class="block">

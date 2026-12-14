@@ -1,4 +1,5 @@
 import { createExtenderPlugin, ExtenderTransformer } from '@kompakkt/plugins/extender';
+import enFtl from './i18n/en.ftl' with { loader: 'text' };
 import { RelatedContentComponent } from './annotations/related-content/related-content.component';
 import { ContentProviderService } from './content-provider.service';
 import { EntityDetailComponent } from './metadata-entity/entity-detail/entity-detail.component';
@@ -16,6 +17,9 @@ export class SemanticKompakktMetadataPlugin extends createExtenderPlugin({
   description: 'Plugin adding Semantic Kompakkt Metadata',
   version: '0.0.1',
   tokenName: 'SemanticKompakktMetadataPlugin',
+  translations: {
+    en: enFtl,
+  },
   viewerComponents: {
     'annotation-embeddables': [RelatedContentComponent],
     'annotation-editor-embeddables': [AddRelatedContentComponent],

@@ -4,10 +4,11 @@ import { ContentProviderService } from '../../content-provider.service';
 import { getWikibaseItemAddress } from '../../wikibase-item-address.pipe';
 import { ButtonComponent, ButtonRowComponent } from '@kompakkt/komponents';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '../../translate.pipe';
 
 @Component({
   selector: 'k-wikibase-item-card',
-  imports: [ButtonComponent, ButtonRowComponent, MatIconModule],
+  imports: [ButtonComponent, ButtonRowComponent, MatIconModule, TranslatePipe],
   templateUrl: './wikibase-item-card.component.html',
   styleUrl: './wikibase-item-card.component.scss',
 })

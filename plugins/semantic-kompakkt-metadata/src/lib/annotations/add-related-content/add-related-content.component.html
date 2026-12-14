@@ -1,8 +1,8 @@
 <div class="search-wrapper">
   <k-input
     class="hide-label"
-    label="Author"
-    placeholder="Add description author"
+    [label]="'k_semantic-ann-author' | translate"
+    [placeholder]="'k_semantic-ann-placeholder-agent' | translate"
     (valueChange)="searchForm.agent().value.set($event)"
     #searchAgentInput
   />
@@ -17,7 +17,7 @@
       (click)="addAgent(agent, searchAgentInput)"
     />
   } @empty {
-    <p>No related agents found.</p>
+    <p>{{ 'k_semantic-ann-no-agents' | translate }}</p>
   }
 </k-autocomplete>
 
@@ -35,8 +35,8 @@
 <div class="search-wrapper">
   <k-input
     class="hide-label"
-    label="Licenses"
-    placeholder="Add description license"
+    [label]="'k_semantic-ann-licenses' | translate"
+    [placeholder]="'k_semantic-ann-placeholder-license' | translate"
     (valueChange)="searchForm.licence().value.set($event)"
     #searchLicenseInput
   />
@@ -51,7 +51,7 @@
       (click)="addLicense(license, searchLicenseInput)"
     />
   } @empty {
-    <p>No related licenses found.</p>
+    <p>{{ 'k_semantic-ann-no-licenses' | translate }}</p>
   }
 </k-autocomplete>
 
@@ -69,8 +69,8 @@
 <div class="search-wrapper">
   <k-input
     class="hide-label"
-    label="Media"
-    placeholder="Add related media from Kompakkt"
+    [label]="'k_semantic-ann-media' | translate"
+    [placeholder]="'k_semantic-ann-placeholder-media' | translate"
     (valueChange)="searchForm.media().value.set($event)"
     #searchMediaInput
   />
@@ -85,7 +85,7 @@
       (click)="addMedia(media, searchMediaInput)"
     />
   } @empty {
-    <p>No related media found.</p>
+    <p>{{ 'k_semantic-ann-no-media' | translate }}</p>
   }
 </k-autocomplete>
 
@@ -103,8 +103,8 @@
 <div class="search-wrapper">
   <k-input
     class="hide-label"
-    label="Semantic concepts"
-    placeholder="Add semantic concept"
+    [label]="'k_semantic-ann-concepts' | translate"
+    [placeholder]="'k_semantic-ann-placeholder-concept' | translate"
     (valueChange)="searchForm.concept().value.set($event)"
     #searchConceptInput
   />
@@ -119,7 +119,7 @@
       (click)="addConcept(concept, searchConceptInput)"
     />
   } @empty {
-    <p>No related concepts found.</p>
+    <p>{{ 'k_semantic-ann-no-concepts' | translate }}</p>
   }
 </k-autocomplete>
 
@@ -136,6 +136,6 @@
 
 <k-button-row justify="end">
   <k-button type="solid-primary">
-    <span>{{ 'Add' | translate }}</span>
+    <span>{{ 'k_semantic-ann-add' | translate }}</span>
   </k-button>
 </k-button-row>

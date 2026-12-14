@@ -12,6 +12,7 @@ import {
   type SsoPopupMessage,
 } from '@kompakkt/plugins/extender';
 import { TranslatePipe } from './translate.pipe';
+import enFtl from './i18n/en.ftl' with { loader: 'text' };
 import { from } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -25,13 +26,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
         (click)="loginWithOIDC()"
         [class.disabled]="!isOidcAvailable() || waitingForResponse()"
         [matTooltip]="
-          isOidcAvailable() ? '' : ('OIDC login is currently not available' | translate)
+          isOidcAvailable() ? '' : ('k_oidc-unavailable' | translate)
         "
       >
         <div class="label">
           <mat-icon>login</mat-icon>
           <span>{{
-            (authSlotState().mode === 'reauth' ? 'Re-verify with OIDC' : 'Login with OIDC')
+            (authSlotState().mode === 'reauth' ? 'k_oidc-reauth' : 'k_oidc-login')
               | translate
           }}</span>
         </div>
@@ -110,6 +111,9 @@ export class OIDCPlugin extends createExtenderPlugin({
   description: 'Single Sign-On with OpenID Connect',
   version: '0.0.1',
   tokenName: 'OIDCPlugin',
+  translations: {
+    en: enFtl,
+  },
   viewerComponents: {
     'auth-method': [OIDCComponent],
   },

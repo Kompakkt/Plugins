@@ -4,31 +4,35 @@
       <mat-icon class="sidenav-link" [color]="generalValid() ? 'primary' : 'warn'"
         >label_important</mat-icon
       >
-      General Information
+      {{ 'k_semantic-wiz-nav-general' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(1)" [class.is-active]="tabIndex() === 1">
       <mat-icon class="sidenav-link" [color]="agentsValid() ? 'primary' : 'warn'"
         >label_important</mat-icon
       >
-      Related Agents
+      {{ 'k_semantic-wiz-nav-agents' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(2)" [class.is-active]="tabIndex() === 2">
       <mat-icon class="sidenav-link" [color]="licenceValid() ? 'primary' : 'warn'"
         >label_important</mat-icon
       >
-      License
+      {{ 'k_semantic-wiz-nav-licence' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(3)" [class.is-active]="tabIndex() === 3">
-      <mat-icon class="sidenav-link" color="primary">label</mat-icon> Creation
+      <mat-icon class="sidenav-link" color="primary">label</mat-icon>
+      {{ 'k_semantic-wiz-nav-creation' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(4)" [class.is-active]="tabIndex() === 4">
-      <mat-icon class="sidenav-link" color="primary">label</mat-icon> External Links
+      <mat-icon class="sidenav-link" color="primary">label</mat-icon>
+      {{ 'k_semantic-wiz-nav-links' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(5)" [class.is-active]="tabIndex() === 5">
-      <mat-icon class="sidenav-link" color="primary">label</mat-icon> Bibliographic References
+      <mat-icon class="sidenav-link" color="primary">label</mat-icon>
+      {{ 'k_semantic-wiz-nav-bibrefs' | translate }}
     </button>
     <button mat-list-item (click)="tabIndex.set(6)" [class.is-active]="tabIndex() === 6">
-      <mat-icon class="sidenav-link" color="primary">label</mat-icon> Related Physical Objects
+      <mat-icon class="sidenav-link" color="primary">label</mat-icon>
+      {{ 'k_semantic-wiz-nav-phyobjs' | translate }}
     </button>
   </mat-action-list>
   <mat-tab-group [selectedIndex]="tabIndex()" class="header-less-tabs" animationDuration="0ms">
@@ -36,21 +40,26 @@
       <div class="form-fields">
         <!-- Title -->
         <mat-form-field>
-          <mat-label>Title:</mat-label>
-          <input matInput type="text" placeholder="Enter a title" [formField]="dataForm.title" />
+          <mat-label>{{ 'k_semantic-wiz-label-title' | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            [placeholder]="'k_semantic-wiz-placeholder-title' | translate"
+            [formField]="dataForm.title"
+          />
         </mat-form-field>
 
         <!-- Description -->
         <mat-form-field>
-          <mat-label>Description:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-description' | translate }}</mat-label>
           <textarea
             matInput
-            placeholder="Enter a description"
+            [placeholder]="'k_semantic-wiz-placeholder-description' | translate"
             [formField]="dataForm.description"
             rows="4"
           ></textarea>
         </mat-form-field>
-        <small> Maximum length: 250 characters </small>
+        <small>{{ 'k_semantic-wiz-max-length' | translate }}</small>
 
         <!-- display an error if title and decription are matching -->
         <!-- TODO: Does wikibase use the default description property or the extension property?? -->
@@ -62,7 +71,7 @@
                 <div class="error-icon">
                   <mat-icon>error</mat-icon>
                 </div>
-                <div class="error-text">Title and description must not be the same.</div>
+                <div class="error-text">{{ 'k_semantic-wiz-err-same' | translate }}</div>
               </mat-error>
             }
           }
@@ -73,11 +82,11 @@
       <div class="form-fields">
         <!-- Person Search -->
         <mat-form-field>
-          <mat-label>Add related persons or institutions:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-agents' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Search for person or institution"
+            [placeholder]="'k_semantic-wiz-placeholder-agent' | translate"
             [formField]="searchForm.agent"
             [matAutocomplete]="personAutocomplete"
             [disabled]="isUpdatingContent()"
@@ -114,7 +123,7 @@
 
         @for (role of availableRolesForm().value(); track role) {
           <mat-checkbox [checked]="role.checked" (change)="toggleRole(role.type, $event.checked)">
-            {{ role.value.concat(role.is_required ? ' *' : '') }}
+            {{ roleLabel(role.value).concat(role.is_required ? ' *' : '') }}
           </mat-checkbox>
         }
 
@@ -125,14 +134,16 @@
           (click)="addAgent()"
           id="addPersonButton"
         >
-          Add
+          {{ 'k_semantic-wiz-add' | translate }}
         </button>
 
         <div
           class="role-footnote"
           [class.invalid]="entityForm().getError('Related Agents') !== undefined"
         >
-          *You <b>must</b> specify at least one agent for each of these roles.
+          {{ 'k_semantic-wiz-footnote-pre' | translate }}
+          <b>{{ 'k_semantic-wiz-footnote-must' | translate }}</b>
+          {{ 'k_semantic-wiz-footnote-rest' | translate }}
         </div>
 
         @let agents = entity.extensions.wikibase?.agents ?? [];
@@ -142,13 +153,13 @@
 
         @for (person of agents; track person) {
           <div class="card">
-            {{ person | getLabel }} ({{ person.roleTitle }})
+            {{ person | getLabel }} ({{ roleLabel(person.roleTitle) }})
 
             <div class="actions">
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove link"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-link' | translate"
                 (click)="removePerson(person)"
               >
                 <mat-icon>delete</mat-icon>
@@ -174,7 +185,7 @@
                 referrerpolicy="no-referrer"
                 rel="noreferrer"
                 [title]="licence.link"
-                >{{ licence.description }}</a
+                >{{ licence.description | translate }}</a
               >
             </mat-radio-button>
           }
@@ -185,11 +196,11 @@
       <div class="form-fields">
         <!-- Technique Search -->
         <mat-form-field>
-          <mat-label>Add technique:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-technique' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Search for technique"
+            [placeholder]="'k_semantic-wiz-placeholder-technique' | translate"
             [formField]="searchForm.technique"
             [matAutocomplete]="techniqueAutocomplete"
           />
@@ -220,11 +231,11 @@
 
         <!-- Software Search -->
         <mat-form-field>
-          <mat-label>Add software:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-software' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Search for software"
+            [placeholder]="'k_semantic-wiz-placeholder-software' | translate"
             [formField]="searchForm.software"
             [matAutocomplete]="softwareAutocomplete"
           />
@@ -255,21 +266,21 @@
 
         <!-- Equipment Field -->
         <mat-form-field>
-          <mat-label>Add equipment:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-equipment' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Enter equipment type or brand"
+            [placeholder]="'k_semantic-wiz-placeholder-equipment' | translate"
             [formField]="dataForm.equipment"
           />
         </mat-form-field>
         <!-- Creation Date Field -->
         <mat-form-field>
-          <mat-label>Add creation date:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-creation-date' | translate }}</mat-label>
           <input
             matInput
             type="date"
-            placeholder="e.g. 12/04/1995"
+            [placeholder]="'k_semantic-wiz-placeholder-creation-date' | translate"
             [formField]="dataForm.creationDate"
           />
         </mat-form-field>
@@ -279,7 +290,7 @@
           [disabled]="!canSaveCreationData()"
           (click)="addCreationData()"
         >
-          Add
+          {{ 'k_semantic-wiz-add' | translate }}
         </button>
 
         <hr class="result-separator" />
@@ -287,12 +298,12 @@
         @let techniques = entity.extensions.wikibase?.techniques ?? [];
         @for (technique of techniques; track technique) {
           <div class="card">
-            Technique: {{ technique | getLabel }}
+            {{ 'k_semantic-wiz-card-technique' | translate }} {{ technique | getLabel }}
             <div class="actions">
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove technique"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-technique' | translate"
                 (click)="removeTechnique(technique)"
               >
                 <mat-icon>delete</mat-icon>
@@ -304,12 +315,12 @@
         @let softwares = entity.extensions.wikibase?.software ?? [];
         @for (software of softwares; track software) {
           <div class="card">
-            Software: {{ software | getLabel }}
+            {{ 'k_semantic-wiz-card-software' | translate }} {{ software | getLabel }}
             <div class="actions">
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove software"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-software' | translate"
                 (click)="removeSoftware(software)"
               >
                 <mat-icon>delete</mat-icon>
@@ -321,12 +332,12 @@
         @let equipments = entity.extensions.wikibase?.equipment ?? [];
         @for (equipment of equipments; track equipment) {
           <div class="card">
-            Equipment: {{ equipment }}
+            {{ 'k_semantic-wiz-card-equipment' | translate }} {{ equipment }}
             <div class="actions">
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove equipment"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-equipment' | translate"
                 (click)="removeEquipment(equipment)"
               >
                 <mat-icon>delete</mat-icon>
@@ -338,12 +349,12 @@
         @let creationDate = entity.extensions.wikibase?.creationDate;
         @if (creationDate) {
           <div class="card">
-            Creation Date: {{ creationDate }}
+            {{ 'k_semantic-wiz-card-creation-date' | translate }} {{ creationDate }}
             <div class="actions">
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove creation date"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-creation-date' | translate"
                 (click)="removeCreationDate()"
               >
                 <mat-icon>delete</mat-icon>
@@ -356,17 +367,17 @@
     <mat-tab>
       <div class="form-fields">
         <mat-form-field>
-          <mat-label>Add external link:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-external-link' | translate }}</mat-label>
           <input
             matInput
             type="url"
-            placeholder="Enter or paste external link URL here"
+            [placeholder]="'k_semantic-wiz-placeholder-external-link' | translate"
             [formField]="dataForm.link"
           />
         </mat-form-field>
         @if (dataForm().getError('invalidUrl')) {
           <mat-error>
-            Please enter a valid URL. (e.g. https://example.com or http://example.com)
+            {{ 'k_semantic-wiz-err-invalid-url' | translate }}
           </mat-error>
         }
 
@@ -378,7 +389,7 @@
           [disabled]="dataForm.link().invalid()"
           (click)="addExternalLink()"
         >
-          Add
+          {{ 'k_semantic-wiz-add' | translate }}
         </button>
 
         @let externalLinks = entity.extensions.wikibase?.externalLinks ?? [];
@@ -394,7 +405,7 @@
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove link"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-link' | translate"
                 (click)="removeExternalLink(link)"
               >
                 <mat-icon>delete</mat-icon>
@@ -408,11 +419,11 @@
       <div class="form-fields">
         <!-- BibRef Search -->
         <mat-form-field>
-          <mat-label>Add bibliographic reference:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-bibref' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Search for Reference Title"
+            [placeholder]="'k_semantic-wiz-placeholder-bibref' | translate"
             [formField]="searchForm.bibref"
             [matAutocomplete]="bibRefAutocomplete"
           />
@@ -447,7 +458,7 @@
           [disabled]="selectedBibRef() === undefined"
           (click)="addBibRef()"
         >
-          Add
+          {{ 'k_semantic-wiz-add' | translate }}
         </button>
 
         @let bibRefs = entity.extensions.wikibase?.bibliographicRefs ?? [];
@@ -463,7 +474,7 @@
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove reference"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-reference' | translate"
                 (click)="removeBibRef(ref)"
               >
                 <mat-icon>delete</mat-icon>
@@ -477,11 +488,11 @@
       <div class="form-fields">
         <!-- PhyObjs Search -->
         <mat-form-field>
-          <mat-label>Add physical object(s) this media item represents:</mat-label>
+          <mat-label>{{ 'k_semantic-wiz-label-phyobj' | translate }}</mat-label>
           <input
             matInput
             type="text"
-            placeholder="Search for object like a building, building part, painting or other"
+            [placeholder]="'k_semantic-wiz-placeholder-phyobj' | translate"
             [formField]="searchForm.phyObj"
             [matAutocomplete]="phyObjsAutocomplete"
           />
@@ -516,7 +527,7 @@
           [disabled]="selectedPhyObj() === undefined"
           (click)="addPhyObj()"
         >
-          Add
+          {{ 'k_semantic-wiz-add' | translate }}
         </button>
 
         @let physicalObjs = entity.extensions.wikibase?.physicalObjs ?? [];
@@ -532,7 +543,7 @@
               <button
                 mat-icon-button
                 color="warn"
-                aria-label="Remove physical object"
+                [attr.aria-label]="'k_semantic-wiz-aria-remove-phyobj' | translate"
                 (click)="removePhyObj(obj)"
               >
                 <mat-icon>delete</mat-icon>

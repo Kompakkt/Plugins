@@ -13,12 +13,13 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { createExtenderComponent } from '@kompakkt/plugins/extender';
+import { createExtenderComponent, EXTENDER_TRANSLATE_SERVICE } from '@kompakkt/plugins/extender';
 import { isDigitalEntity } from '@kompakkt/common';
 import { getWikibaseItemID, IMediaAgent, IWikibaseItem } from '../../../common/wikibase.common';
 import { AutocompleteOptionComponent } from '../../autocomplete/autocomplete-option.component';
 import { ContentProviderService } from '../../content-provider.service';
 import { getLabel, GetLabelPipe } from '../../get-label.pipe';
+import { TranslatePipe } from '../../translate.pipe';
 import { emptyDigitalEntity, mergeExistingEntityWikibaseExtension } from '../metadata';
 import {
   disabled,
@@ -84,12 +85,26 @@ const ROLES = [
     AutocompleteOptionComponent,
     MatInputModule,
     GetLabelPipe,
+    TranslatePipe,
   ],
   providers: [provideNativeDateAdapter()],
 })
 export class EntityComponent extends createExtenderComponent() {
   #content = inject(ContentProviderService);
   dialog = inject(MatDialog);
+  #translate = inject(EXTENDER_TRANSLATE_SERVICE);
+
+  #roleLabelKeys: Record<string, string> = {
+    Rightsowner: 'k_semantic-role-rightsowner',
+    Creator: 'k_semantic-role-creator',
+    Editor: 'k_semantic-role-editor',
+    'Data Creator': 'k_semantic-role-data-creator',
+    'Contact Person': 'k_semantic-role-contact-person',
+  };
+  roleLabel(roleTitle: string): string {
+    const key = this.#roleLabelKeys[roleTitle];
+    return key === undefined ? roleTitle : this.#translate.getTranslation(key, undefined);
+  }
 
   entityModel = model(emptyDigitalEntity());
   entityForm = form(this.entityModel, path => {
@@ -98,7 +113,7 @@ export class EntityComponent extends createExtenderComponent() {
       if (!wikibase)
         return {
           kind: 'required',
-          message: 'Wikibase extension data is required',
+          message: this.#translate.getTranslation('k_semantic-err-wikibase-required', undefined),
         };
       const errors = new Array<ValidationError>();
 
@@ -107,38 +122,41 @@ export class EntityComponent extends createExtenderComponent() {
       if (!title)
         errors.push({
           kind: 'General Information',
-          message: 'Title is required',
+          message: this.#translate.getTranslation('k_semantic-err-title-required', undefined),
         });
 
       if (!description)
         errors.push({
           kind: 'General Information',
-          message: 'Description is required',
+          message: this.#translate.getTranslation('k_semantic-err-description-required', undefined),
         });
 
       if (title.length > 0 && description === title)
         errors.push({
           kind: 'General Information',
-          message: 'Title and description cannot be the same',
+          message: this.#translate.getTranslation(
+            'k_semantic-err-title-description-same',
+            undefined,
+          ),
         });
 
       if (!wikibase.agents?.some(a => a.roleTitle === 'Rightsowner'))
         errors.push({
           kind: 'Related Agents',
-          message: 'Rightsowner is required',
+          message: this.#translate.getTranslation('k_semantic-err-rightsowner-required', undefined),
         });
 
       if (!wikibase.agents?.some(a => a.roleTitle === 'Creator'))
         errors.push({
           kind: 'Related Agents',
-          message: 'Creator is required',
+          message: this.#translate.getTranslation('k_semantic-err-creator-required', undefined),
         });
 
       console.log('Validation', wikibase);
       if (!wikibase.licence?.trim().length)
         errors.push({
           kind: 'License',
-          message: 'License is required',
+          message: this.#translate.getTranslation('k_semantic-err-license-required', undefined),
         });
 
       return errors;
@@ -198,49 +216,49 @@ export class EntityComponent extends createExtenderComponent() {
     {
       title: 'CC0',
       src: 'assets/licence/CC0.png',
-      description: 'No Rights Reserved (CC0)',
+      description: 'k_semantic-licence-cc0',
       link: 'https://creativecommons.org/publicdomain/zero/1.0/',
     },
     {
       title: 'BY',
       src: 'assets/licence/BY.png',
-      description: 'Attribution 4.0 International (CC BY 4.0)',
+      description: 'k_semantic-licence-by',
       link: 'https://creativecommons.org/licenses/by/4.0',
     },
     {
       title: 'BY-SA',
       src: 'assets/licence/BY-SA.png',
-      description: 'Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)',
+      description: 'k_semantic-licence-by-sa',
       link: 'https://creativecommons.org/licenses/by-sa/4.0',
     },
     {
       title: 'BY-ND',
       src: 'assets/licence/BY-ND.png',
-      description: 'Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)',
+      description: 'k_semantic-licence-by-nd',
       link: 'https://creativecommons.org/licenses/by-nd/4.0',
     },
     {
       title: 'BYNC',
       src: 'assets/licence/BYNC.png',
-      description: 'Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)',
+      description: 'k_semantic-licence-by-nc',
       link: 'https://creativecommons.org/licenses/by-nc/4.0',
     },
     {
       title: 'BYNCSA',
       src: 'assets/licence/BYNCSA.png',
-      description: 'Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)',
+      description: 'k_semantic-licence-by-nc-sa',
       link: 'https://creativecommons.org/licenses/by-nc-sa/4.0',
     },
     {
       title: 'BYNCND',
       src: 'assets/licence/BYNCND.png',
-      description: 'Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)',
+      description: 'k_semantic-licence-by-nc-nd',
       link: 'https://creativecommons.org/licenses/by-nc-nd/4.0',
     },
     {
       title: 'AR',
       src: 'assets/licence/AR.png',
-      description: 'All rights reserved',
+      description: 'k_semantic-licence-ar',
       link: 'https://en.wikipedia.org/wiki/All_rights_reserved',
     },
   ];

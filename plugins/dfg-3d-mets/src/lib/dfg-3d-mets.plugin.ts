@@ -6,8 +6,10 @@ import {
   createExtenderComponent,
   createExtenderPlugin,
   ExtenderTransformer,
+  TranslatePipe,
 } from '@kompakkt/plugins/extender';
 import { Collection, isEntity } from '@kompakkt/common';
+import enFtl from './i18n/en.ftl' with { loader: 'text' };
 
 type DfgMetsExtensionData = {
   dfgMets?: {
@@ -20,12 +22,12 @@ type DfgMetsExtensionData = {
     <div class="toggle-row" [class.disabled]="!hasEntities()">
       <mat-icon>open_in_browser</mat-icon>
       <p>
-        Allow usage in
+        {{ 'k_dfg3d-allow-usage-in' | translate }}
         <a
           href="https://dfg-viewer.de/en/dfg-3d-viewer"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Link to DFG 3D-Viewer (opens in new tab)"
+          [attr.aria-label]="'k_dfg3d-link-label' | translate"
           >DFG 3D-Viewer</a
         >
       </p>
@@ -33,7 +35,7 @@ type DfgMetsExtensionData = {
         [checked]="allowUsage()"
         (change)="setUsage($event.checked)"
         name="allowDfg3dViewerUsage"
-        aria-label="Toggle usage in DFG 3D-Viewer"
+        [attr.aria-label]="'k_dfg3d-toggle-label' | translate"
         [disabled]="!hasEntities()"
       />
     </div>
@@ -59,7 +61,7 @@ type DfgMetsExtensionData = {
       }
     }
   `,
-  imports: [MatSlideToggleModule, MatIconModule],
+  imports: [MatSlideToggleModule, MatIconModule, TranslatePipe],
 })
 class Dfg3dMetsToggleComponent extends createExtenderComponent() {
   hasEntities = signal(false);
@@ -114,6 +116,9 @@ export class Dfg3dMetsPlugin extends createExtenderPlugin({
   description: 'Adds compatibility for marking metadata as consumable by the DFG 3D Viewer.',
   version: '0.0.1',
   tokenName: 'Dfg3dMetsPlugin',
+  translations: {
+    en: enFtl,
+  },
   viewerComponents: {},
   repoComponents: {
     'visibility-and-access-toggles': [Dfg3dMetsToggleComponent],
