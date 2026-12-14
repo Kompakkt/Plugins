@@ -106,12 +106,12 @@ class SSONFDI4CultureComponent extends createExtenderComponent() {
     if (!isAvailable || this.waitingForResponse()) return;
     this.waitingForResponse.set(true);
     try {
-      const login = openSsoLoginPopup(`server/sso-nfdi4culture/saml?popup=1`);
+      const login = openSsoLoginPopup(`/server/sso-nfdi4culture/saml?popup=1`);
       this.#popupLogin = login;
       const result = await login.promise;
       if (result.message === 'popup-blocked') {
         // Popup was blocked: fall back to a full-page navigation so login still works.
-        window.location.href = `server/sso-nfdi4culture/saml`;
+        window.location.href = `/server/sso-nfdi4culture/saml`;
         return;
       }
       this.#emitSsoResult(result);

@@ -81,12 +81,12 @@ class OIDCComponent extends createExtenderComponent() {
     if (!isAvailable || this.waitingForResponse()) return;
     this.waitingForResponse.set(true);
     try {
-      const login = openSsoLoginPopup(`server/oidc/login?popup=1`);
+      const login = openSsoLoginPopup(`/server/oidc/login?popup=1`);
       this.#popupLogin = login;
       const result = await login.promise;
       if (result.message === 'popup-blocked') {
         // Popup was blocked: fall back to a full-page navigation so login still works.
-        window.location.href = `server/oidc/login`;
+        window.location.href = `/server/oidc/login`;
         return;
       }
       this.#emitSsoResult(result);
