@@ -1,14 +1,1 @@
-import { inject, Pipe, PipeTransform } from '@angular/core';
-import { EXTENDER_TRANSLATE_PIPE } from '@kompakkt/plugins/extender';
-
-@Pipe({
-  name: 'translate',
-  pure: false,
-})
-export class TranslatePipe implements PipeTransform {
-  #extendedPipe = inject(EXTENDER_TRANSLATE_PIPE);
-
-  transform(key: string): string {
-    return this.#extendedPipe.transform(key);
-  }
-}
+export { TranslatePipe } from '@kompakkt/plugins/extender';

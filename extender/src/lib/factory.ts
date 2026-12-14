@@ -14,6 +14,7 @@ export const createExtenderPlugin = (options: {
   viewerComponents?: Record<string, Type<ExtenderPluginBaseComponent>[]>;
   repoComponents?: Record<string, Type<ExtenderPluginBaseComponent>[]>;
   services?: Record<string, Type<unknown>>;
+  translations?: Record<string, string>;
   tokenName: string;
 }) => {
   const providerToken = new InjectionToken<ExtenderPlugin>(
@@ -29,6 +30,7 @@ export const createExtenderPlugin = (options: {
     readonly viewerComponents = options.viewerComponents ?? {};
     readonly repoComponents = options.repoComponents ?? {};
     readonly services = options.services ?? {};
+    readonly translations = options.translations ?? {};
 
     static readonly providerToken = providerToken;
   };

@@ -15,5 +15,8 @@ export type ExtenderPlugin = {
 
   services?: Record<string, Type<unknown>>;
 
+  // Fluent translation sources keyed by locale, e.g. { en: enFtl, de: deFtl }
+  translations?: Record<string, string>;
+
   enabled?: boolean;
 };

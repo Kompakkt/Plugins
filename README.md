@@ -40,3 +40,8 @@ bun run ci:build
 ## Developing plugins
 
 You can refer to the example 'hello-world' plugin, or to the [`extender/README.md`-file](./extender/README.md) to find out how the plugin system works.
+
+## Translating plugins
+
+Plugins can ship their own Fluent (`.ftl`) translation bundles, which are picked up by the host application's `TranslateService`.
+See [`TRANSLATIONS.md`](./TRANSLATIONS.md) for the short guide.

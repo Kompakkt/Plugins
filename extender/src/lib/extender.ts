@@ -3,7 +3,10 @@ import {
   InjectionToken,
   PipeTransform,
   Type,
+  inject,
+  isDevMode,
   makeEnvironmentProviders,
+  provideAppInitializer,
 } from '@angular/core';
 import { FluentResource } from '@fluent/bundle';
 import { ExtenderPluginManager } from './plugin-manager';
@@ -24,7 +27,7 @@ abstract class TranslateServiceClass {
 export type TranslateService = Type<TranslateServiceClass>;
 
 abstract class TranslatePipeClass implements PipeTransform {
-  public abstract transform(key: string): string;
+  public abstract transform(key: string, args?: any): string;
 }
 
 export type TranslatePipe = Type<TranslatePipeClass>;
@@ -73,6 +76,24 @@ export const provideExtender = ({
   ExtenderPluginManager.initialize({ componentSet, plugins, services });
 
   const servicesByPlugins = plugins.map(p => (p.services ? Object.values(p.services) : [])).flat();
+
+  const registerPluginTranslations = () => {
+    const translateService = inject(EXTENDER_TRANSLATE_SERVICE);
+    for (const plugin of plugins) {
+      const translations = plugin.translations ?? {};
+      if (isDevMode() && !('en' in translations)) {
+        console.warn(`[extender] Plugin "${plugin.name}" does not provide the mandatory 'en' translations.`);
+      }
+      for (const [locale, source] of Object.entries(translations)) {
+        try {
+          translateService.addResource(locale, new FluentResource(source));
+        } catch (error) {
+          console.error(`[extender] Plugin "${plugin.name}" failed to register translations for "${locale}":`, error);
+        }
+      }
+    }
+  };
+
   return makeEnvironmentProviders([
     {
       provide: EXTENDER_PLUGINS,
@@ -84,16 +105,20 @@ export const provideExtender = ({
     },
     {
       provide: EXTENDER_BACKEND_SERVICE,
-      useClass: services.backendService,
+      useExisting: services.backendService,
     },
     {
       provide: EXTENDER_TRANSLATE_SERVICE,
-      useClass: services.translateService,
+      useExisting: services.translateService,
     },
     {
       provide: EXTENDER_TRANSLATE_PIPE,
-      useClass: pipes.translatePipe,
+      useExisting: pipes.translatePipe,
     },
+    provideAppInitializer(() => {
+      if (!plugins.some(plugin => Object.keys(plugin.translations ?? {}).length > 0)) return;
+      registerPluginTranslations();
+    }),
     ...servicesByPlugins.map(service => ({ provide: service, useClass: service })),
     ...plugins
       .filter(

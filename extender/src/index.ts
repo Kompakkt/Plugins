@@ -1,11 +1,12 @@
 export {
   type ExtenderOptions,
   EXTENDER_BACKEND_SERVICE,
+  EXTENDER_TRANSLATE_SERVICE,
   EXTENDER_TRANSLATE_PIPE,
   type BackendService,
-  type TranslatePipe,
   provideExtender,
 } from './lib/extender';
+export { TranslatePipe } from './lib/translate.pipe';
 export {
   createExtenderComponent,
   createExtenderPlugin,

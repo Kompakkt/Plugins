@@ -1,9 +1,12 @@
 import { Component, computed } from '@angular/core';
-import { createExtenderComponent } from '@kompakkt/plugins/extender';
+import { createExtenderComponent, TranslatePipe } from '@kompakkt/plugins/extender';
 
 @Component({
   selector: 'lib-hello-world',
-  template: '<p>Hello {{ name() }}</p>',
+  imports: [TranslatePipe],
+  template:
+    '<p>{{ "k_hello-world-title" | translate }}</p>' +
+    '<p>{{ "k_hello-world-greeting" | translate: { name: name() } }}</p>',
   styles: '',
 })
 export class HelloWorldComponent extends createExtenderComponent() {

@@ -6,6 +6,13 @@
 
 Extension system for modularizing instances of Kompakkt.
 
+## Shipping plugin translations
+
+Plugins can ship their own Fluent (`.ftl`) translation bundles, which `provideExtender` registers with the host application's `TranslateService` on startup.
+The shared `TranslatePipe` (pipe name `translate`) is exported from `@kompakkt/plugins/extender` for use in plugin templates.
+
+See [`TRANSLATIONS.md`](../TRANSLATIONS.md) for the full guide.
+
 ## How to use Extender in Kompakkt Viewer or Repo
 
 Use the `provideExtender`-method in the `providers` array of your ApplicationConfig (`app.config.ts`):
