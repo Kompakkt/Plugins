@@ -44,19 +44,13 @@ class NFDI4CLogoComponent {}
         type="button"
         (click)="loginWithSAML()"
         [class.disabled]="!isSamlAvailable() || waitingForResponse()"
-        [matTooltip]="
-          isSamlAvailable()
-            ? ''
-            : ('k_nfdi4culture-unavailable' | translate)
-        "
+        [matTooltip]="isSamlAvailable() ? '' : ('k_nfdi4culture-unavailable' | translate)"
       >
         <div class="label">
           <nfdi4c-logo />
           <span>{{
-            (authSlotState().mode === 'reauth'
-              ? 'k_nfdi4culture-reauth'
-              : 'k_nfdi4culture-login'
-            ) | translate
+            (authSlotState().mode === 'reauth' ? 'k_nfdi4culture-reauth' : 'k_nfdi4culture-login')
+              | translate
           }}</span>
         </div>
       </button>

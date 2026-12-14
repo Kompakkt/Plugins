@@ -25,15 +25,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
         type="button"
         (click)="loginWithOIDC()"
         [class.disabled]="!isOidcAvailable() || waitingForResponse()"
-        [matTooltip]="
-          isOidcAvailable() ? '' : ('k_oidc-unavailable' | translate)
-        "
+        [matTooltip]="isOidcAvailable() ? '' : ('k_oidc-unavailable' | translate)"
       >
         <div class="label">
           <mat-icon>login</mat-icon>
           <span>{{
-            (authSlotState().mode === 'reauth' ? 'k_oidc-reauth' : 'k_oidc-login')
-              | translate
+            (authSlotState().mode === 'reauth' ? 'k_oidc-reauth' : 'k_oidc-login') | translate
           }}</span>
         </div>
       </button>

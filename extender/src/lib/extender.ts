@@ -82,13 +82,18 @@ export const provideExtender = ({
     for (const plugin of plugins) {
       const translations = plugin.translations ?? {};
       if (isDevMode() && !('en' in translations)) {
-        console.warn(`[extender] Plugin "${plugin.name}" does not provide the mandatory 'en' translations.`);
+        console.warn(
+          `[extender] Plugin "${plugin.name}" does not provide the mandatory 'en' translations.`,
+        );
       }
       for (const [locale, source] of Object.entries(translations)) {
         try {
           translateService.addResource(locale, new FluentResource(source));
         } catch (error) {
-          console.error(`[extender] Plugin "${plugin.name}" failed to register translations for "${locale}":`, error);
+          console.error(
+            `[extender] Plugin "${plugin.name}" failed to register translations for "${locale}":`,
+            error,
+          );
         }
       }
     }

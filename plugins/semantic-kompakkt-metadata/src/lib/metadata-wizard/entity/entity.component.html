@@ -153,7 +153,10 @@
 
         @for (person of agents; track person) {
           <div class="card">
-            {{ person | getLabel }} ({{ roleLabel(person.roleTitle) }})
+            {{ person | getLabel }}
+            @if (person.roleTitle) {
+              ({{ roleLabel(person.roleTitle) }})
+            }
 
             <div class="actions">
               <button

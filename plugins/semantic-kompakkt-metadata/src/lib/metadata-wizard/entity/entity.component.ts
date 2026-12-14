@@ -95,13 +95,14 @@ export class EntityComponent extends createExtenderComponent() {
   #translate = inject(EXTENDER_TRANSLATE_SERVICE);
 
   #roleLabelKeys: Record<string, string> = {
-    Rightsowner: 'k_semantic-role-rightsowner',
-    Creator: 'k_semantic-role-creator',
-    Editor: 'k_semantic-role-editor',
+    'Rightsowner': 'k_semantic-role-rightsowner',
+    'Creator': 'k_semantic-role-creator',
+    'Editor': 'k_semantic-role-editor',
     'Data Creator': 'k_semantic-role-data-creator',
     'Contact Person': 'k_semantic-role-contact-person',
   };
-  roleLabel(roleTitle: string): string {
+  roleLabel(roleTitle: string | undefined): string {
+    if (!roleTitle) return '';
     const key = this.#roleLabelKeys[roleTitle];
     return key === undefined ? roleTitle : this.#translate.getTranslation(key, undefined);
   }
