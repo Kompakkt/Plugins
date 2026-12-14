@@ -135,7 +135,9 @@ export class SSONFDI4CulturePlugin extends createExtenderPlugin({
   description: 'Single Sign-On with NFDI4Culture',
   version: '0.0.1',
   tokenName: 'SSONFDI4CulturePlugin',
-  viewerComponents: {},
+  viewerComponents: {
+    'auth-method': [SSONFDI4CultureComponent],
+  },
   repoComponents: {
     'auth-method': [SSONFDI4CultureComponent],
   },

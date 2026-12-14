@@ -110,7 +110,9 @@ export class OIDCPlugin extends createExtenderPlugin({
   description: 'Single Sign-On with OpenID Connect',
   version: '0.0.1',
   tokenName: 'OIDCPlugin',
-  viewerComponents: {},
+  viewerComponents: {
+    'auth-method': [OIDCComponent],
+  },
   repoComponents: {
     'auth-method': [OIDCComponent],
   },
