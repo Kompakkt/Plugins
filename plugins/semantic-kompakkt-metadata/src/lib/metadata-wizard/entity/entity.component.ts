@@ -1,5 +1,5 @@
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { Component, inject, signal, model, effect, computed } from '@angular/core';
+import { Component, inject, signal, model, effect, computed, untracked } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatDialog } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -199,16 +199,21 @@ export class EntityComponent extends createExtenderComponent() {
       }
     }
 
-    if (
-      this.dataForm().value().title !== merged.title ||
-      this.dataForm().value().description !== merged.description
-    ) {
+    const label = merged.extensions.wikibase?.label?.['en'] ?? '';
+    const description = merged.extensions.wikibase?.description?.['en'] ?? '';
+    const title = merged.title || label;
+    const resolvedDescription = merged.description || description;
+
+    const formValue = untracked(() => this.dataForm().value());
+    if (formValue.title !== title || formValue.description !== resolvedDescription) {
       this.dataModel.update(data => ({
         ...data,
-        title: merged.title,
-        description: merged.description,
+        title,
+        description: resolvedDescription,
       }));
     }
+    merged.title = title;
+    merged.description = resolvedDescription;
 
     this.entityModel.set({ ...emptyDigitalEntity(), ...merged });
   });
